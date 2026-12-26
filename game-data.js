@@ -43,7 +43,7 @@ window.QUEST_DATA = {
       "arts": [
         "assets/orc-1.webp"
       ],
-      "pv": 2,
+      "pv": 3,
       "defense": 1,
       "stock": 12
     },
