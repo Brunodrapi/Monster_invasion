@@ -2,14 +2,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 global.window = {};
-require('../dist/game-data.js');
-const { monsterOrder, monsters } = window.QUEST_DATA;
+require('../game-data.js');
+const { monsterOrder, monsters, abominations } = window.QUEST_DATA;
 const families = monsterOrder.map(key => monsters[key]);
 assert.equal(families.length, 10);
 assert.equal(families.reduce((n, m) => n + m.stock, 0), 49);
 const images = families.flatMap(m => m.arts);
 assert.equal(new Set(images).size, 12);
 for (const image of images) {
-  const data = fs.readFileSync(path.join(__dirname, '../dist', image));
+  const data = fs.readFileSync(path.join(__dirname, '..', image));
   assert.equal(data.toString('ascii', 8, 12), 'WEBP', image);
+}
+
+for (const key of abominations) {
+  assert.equal(monsters[key].pv, 1, key);
+  assert.equal(monsters[key].defense, 3, key);
 }

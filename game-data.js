@@ -84,7 +84,7 @@ window.QUEST_DATA = {
       "arts": [
         "assets/troll-1.webp"
       ],
-      "pv": 3,
+      "pv": 1,
       "defense": 3,
       "stock": 2
     },
@@ -115,7 +115,7 @@ window.QUEST_DATA = {
         "assets/dragon-1.webp",
         "assets/dragon-2.webp"
       ],
-      "pv": 3,
+      "pv": 1,
       "defense": 3,
       "stock": 2
     },
@@ -125,7 +125,7 @@ window.QUEST_DATA = {
       "arts": [
         "assets/gargouille-1.webp"
       ],
-      "pv": 3,
+      "pv": 1,
       "defense": 3,
       "stock": 1
     }

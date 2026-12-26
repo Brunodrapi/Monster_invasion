@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
-const engine=require('../dist/draw-engine.js');
-const config=require('../dist/apparitions.json');
-const loot=require('../dist/equipements.json');
+const engine=require('../draw-engine.js');
+const config=require('../apparitions.json');
+const loot=require('../equipements.json');
 const entries=engine.expand(config),ids=entries.map(e=>e.id);
 assert.equal(ids.length,40);assert.equal(new Set(ids).size,40);
 const categories={};
@@ -31,7 +31,7 @@ assert(entries.filter(e=>e.monster==='squelette'&&e.kind!=='activation').every(e
 assert(entries.some(e=>e.monster==='momie'));assert(entries.some(e=>e.monster==='zombie'));assert(entries.some(e=>e.monster==='abomination'));
 assert(entries.some(e=>e.monster==='fimir'));
 assert(entries.some(e=>e.monster==='chevalier'));
-global.window={};require('../dist/game-data.js');const D=window.QUEST_DATA;
+global.window={};require('../game-data.js');const D=window.QUEST_DATA;
 assert.equal(Object.values(D.monsters).reduce((sum,m)=>sum+m.stock,0),49);
 for(const e of entries.filter(e=>e.counts&&e.monster!=='abomination'))assert(Math.max(...e.counts)<=D.monsters[e.monster].stock);
 const bossIds=D.abominations.flatMap(key=>Array.from({length:D.monsters[key].stock},(_,i)=>key+'-'+i));
