@@ -1,0 +1,382 @@
+{
+  "version": 2,
+  "provisoire": true,
+  "description": "Sélection originale adaptée au jeu familial. Les fréquences sont proposées, pas déduites des planches.",
+  "items": [
+    {
+      "name": "Épée courte",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 1,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 3,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/epee-courte.webp"
+    },
+    {
+      "name": "Épée longue",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 3,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/epee-longue.webp"
+    },
+    {
+      "name": "Hache",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 1,
+      "hit": "3+",
+      "damage": 1,
+      "copies": 3,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/hache.webp"
+    },
+    {
+      "name": "Marteau",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 1,
+      "hit": "4+",
+      "damage": 2,
+      "copies": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/marteau.webp"
+    },
+    {
+      "name": "Épée à deux mains",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 3,
+      "hit": "5+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/epee-deux-mains.webp"
+    },
+    {
+      "name": "Masse d’armes",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 2,
+      "hit": "5+",
+      "damage": 2,
+      "copies": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/masse.webp"
+    },
+    {
+      "name": "Dague",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 1,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "Ne permet pas d’ouvrir les portes.",
+      "art": "assets/items/dague.webp"
+    },
+    {
+      "name": "Hache de guerre",
+      "type": "Arme de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 2,
+      "copies": 1,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/hache-guerre.webp"
+    },
+    {
+      "name": "Arc court",
+      "type": "Arme à distance",
+      "icon": "➶",
+      "range": "0–1",
+      "dice": 1,
+      "hit": "3+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "",
+      "art": "assets/items/arc-court.webp"
+    },
+    {
+      "name": "Arc long",
+      "type": "Arme à distance",
+      "icon": "➶",
+      "range": "1–3",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "",
+      "art": "assets/items/arc-long.webp"
+    },
+    {
+      "name": "Arbalète",
+      "type": "Arme à distance",
+      "icon": "➶",
+      "range": "1–2",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 2,
+      "copies": 2,
+      "detail": "",
+      "art": "assets/items/arbalete.webp"
+    },
+    {
+      "name": "Arbalète légère",
+      "type": "Arme à distance",
+      "icon": "➶",
+      "range": "0–2",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "",
+      "art": "assets/items/arbalete-legere.webp"
+    },
+    {
+      "name": "Projectile arcanique",
+      "type": "Sort de combat",
+      "icon": "✦",
+      "range": "0–1",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 1,
+      "copies": 3,
+      "detail": "Usage unique. Effacer après utilisation.",
+      "art": "assets/items/projectile-arcanique.webp"
+    },
+    {
+      "name": "Éclair",
+      "type": "Sort de combat",
+      "icon": "✦",
+      "range": "0–2",
+      "dice": 2,
+      "hit": "3+",
+      "damage": 1,
+      "copies": 2,
+      "detail": "Usage unique. Effacer après utilisation.",
+      "art": "assets/items/eclair.webp"
+    },
+    {
+      "name": "Flamme magique",
+      "type": "Sort de combat",
+      "icon": "✦",
+      "range": "0–1",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 2,
+      "copies": 2,
+      "detail": "Usage unique. Effacer après utilisation.",
+      "art": "assets/items/flamme.webp"
+    },
+    {
+      "name": "Boule de feu",
+      "type": "Sort de combat",
+      "icon": "✦",
+      "range": "0–1",
+      "dice": 2,
+      "hit": "3+",
+      "damage": 3,
+      "copies": 1,
+      "detail": "Usage unique. Effacer après utilisation.",
+      "art": "assets/items/boule-feu.webp"
+    },
+    {
+      "name": "Armure de cuir",
+      "type": "Protection",
+      "icon": "◈",
+      "defense": "5+",
+      "copies": 2,
+      "detail": "Annule une blessure sur un jet de défense réussi.",
+      "art": "assets/items/armure-cuir.webp"
+    },
+    {
+      "name": "Cotte de mailles",
+      "type": "Protection",
+      "icon": "◈",
+      "defense": "4+",
+      "copies": 2,
+      "detail": "Annule une blessure sur un jet de défense réussi.",
+      "art": "assets/items/cotte-mailles.webp"
+    },
+    {
+      "name": "Armure de plates",
+      "type": "Protection",
+      "icon": "◈",
+      "defense": "3+",
+      "copies": 1,
+      "detail": "Annule une blessure sur un jet de défense réussi.",
+      "art": "assets/items/armure-plates.webp"
+    },
+    {
+      "name": "Bouclier",
+      "type": "Protection",
+      "icon": "◈",
+      "defense": "4+",
+      "copies": 1,
+      "detail": "Relance un jet de défense raté si une autre armure est portée, sinon défense 4+.",
+      "art": "assets/items/bouclier.webp"
+    },
+    {
+      "name": "Potion de soin",
+      "type": "Objet à usage unique",
+      "icon": "✚",
+      "copies": 2,
+      "detail": "Consommer pour récupérer 1 PV. Effacer après utilisation.",
+      "art": "assets/items/potion.webp"
+    },
+    {
+      "name": "Rations",
+      "type": "Objet à usage unique",
+      "icon": "✚",
+      "copies": 2,
+      "detail": "Consommer pour gagner 1 XP collective. Ajouter le point avec +, puis effacer.",
+      "art": "assets/items/rations.webp"
+    },
+    {
+      "name": "Gourde",
+      "type": "Objet à usage unique",
+      "icon": "✚",
+      "copies": 1,
+      "detail": "Consommer pour gagner 1 XP collective. Ajouter le point avec +, puis effacer.",
+      "art": "assets/items/gourde.webp"
+    },
+    {
+      "name": "Fiole incendiaire",
+      "type": "Objet à usage unique",
+      "icon": "✦",
+      "range": "0–1",
+      "dice": 1,
+      "hit": "3+",
+      "damage": 3,
+      "copies": 2,
+      "detail": "Une attaque. Effacer après utilisation.",
+      "art": "assets/items/fiole-incendiaire.webp"
+    },
+    {
+      "name": "Embuscade",
+      "type": "Incident de fouille",
+      "event": "ambush",
+      "monster": "squelette",
+      "count": 1,
+      "copies": 2
+    }
+  ],
+  "starting": [
+    {
+      "name": "Épée courte",
+      "range": "0",
+      "dice": 1,
+      "hit": "4+",
+      "damage": 1,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/epee-courte.webp"
+    },
+    {
+      "name": "Marteau",
+      "range": "0",
+      "dice": 1,
+      "hit": "4+",
+      "damage": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/marteau.webp"
+    },
+    {
+      "name": "Arc court",
+      "range": "0–1",
+      "dice": 1,
+      "hit": "3+",
+      "damage": 1,
+      "detail": "",
+      "art": "assets/items/arc-court.webp"
+    },
+    {
+      "name": "Parchemin de départ",
+      "range": "0–1",
+      "dice": 2,
+      "hit": "4+",
+      "damage": 1,
+      "detail": "Usage unique. Prévoir aussi une dague de secours.",
+      "art": "assets/items/parchemin.webp"
+    }
+  ],
+  "vault": [
+    {
+      "name": "Lame du champion",
+      "type": "Trésor de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 4,
+      "hit": "4+",
+      "damage": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/lame-champion.webp"
+    },
+    {
+      "name": "Marteau runique",
+      "type": "Trésor de mêlée",
+      "icon": "⚔",
+      "range": "0",
+      "dice": 2,
+      "hit": "3+",
+      "damage": 2,
+      "detail": "Ouvre les portes.",
+      "art": "assets/items/marteau-runique.webp"
+    },
+    {
+      "name": "Arc de maître",
+      "type": "Trésor à distance",
+      "icon": "➶",
+      "range": "1–3",
+      "dice": 3,
+      "hit": "3+",
+      "damage": 1,
+      "detail": "",
+      "art": "assets/items/arc-maitre.webp"
+    },
+    {
+      "name": "Arbalète de siège",
+      "type": "Trésor à distance",
+      "icon": "➶",
+      "range": "1–3",
+      "dice": 2,
+      "hit": "3+",
+      "damage": 2,
+      "detail": "",
+      "art": "assets/items/arbalete-siege.webp"
+    },
+    {
+      "name": "Bouclier renforcé",
+      "type": "Trésor de protection",
+      "icon": "◈",
+      "defense": "3+",
+      "detail": "Défense 3+ si aucune armure n’est portée ; sinon relance un jet de défense raté.",
+      "art": "assets/items/bouclier-renforce.webp"
+    },
+    {
+      "name": "Explosion de lumière",
+      "type": "Trésor magique",
+      "icon": "✦",
+      "range": "0–2",
+      "dice": 3,
+      "hit": "3+",
+      "damage": 3,
+      "detail": "Usage unique. Effacer après utilisation.",
+      "art": "assets/items/explosion-lumiere.webp"
+    }
+  ]
+}

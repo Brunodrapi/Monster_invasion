@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "description": "Pioche de test adaptée à 49 figurines. Bleu, jaune, orange, rouge. Les tirages d'abomination choisissent parmi les cinq figurines en réserve virtuelle.",
+  "groups": [
+    {"id":"orc","monster":"orc","kind":"spawn","variants":[[1,2,2,3],[1,2,3,4],[1,2,3,4],[2,2,3,4],[2,3,4,5]]},
+    {"id":"squelette","monster":"squelette","kind":"spawn","variants":[[1,1,2,2]]},
+    {"id":"momie","monster":"momie","kind":"spawn","variants":[[1,1,2,3]]},
+    {"id":"zombie","monster":"zombie","kind":"spawn","variants":[[1,1,2,2]]},
+    {"id":"orc-charge","monster":"orc","kind":"rush","variants":[[1,2,2,3],[1,2,3,4],[1,2,3,4],[2,2,3,4],[2,3,4,5]]},
+    {"id":"squelette-charge","monster":"squelette","kind":"rush","variants":[[1,1,2,2]]},
+    {"id":"momie-charge","monster":"momie","kind":"rush","variants":[[1,1,2,3]]},
+    {"id":"zombie-charge","monster":"zombie","kind":"rush","variants":[[1,1,2,2]]},
+    {"id":"fimir","monster":"fimir","kind":"spawn","variants":[[0,1,1,2],[1,2,2,3]]},
+    {"id":"chevalier","monster":"chevalier","kind":"spawn","variants":[[1,1,2,2],[2,2,3,3]]},
+    {"id":"fimir-charge","monster":"fimir","kind":"rush","variants":[[0,1,1,2],[1,2,2,3]]},
+    {"id":"chevalier-charge","monster":"chevalier","kind":"rush","variants":[[1,1,2,2],[2,2,3,3]]},
+    {"id":"gobelin","monster":"gobelin","kind":"spawn","variants":[[0,1,1,2],[1,1,2,2],[1,2,2,3],[1,2,2,3],[1,2,3,3],[1,2,3,3],[2,2,3,3],[2,3,3,4]]},
+    {"id":"abomination","monster":"abomination","kind":"spawn","variants":[[0,1,1,1],[0,1,1,1],[1,1,1,1],[1,1,1,1]]},
+    {"id":"activation-ordinaires","monster":"orc","group":"ordinary","kind":"activation","copies":2,"active":[false,true,true,true]},
+    {"id":"activation-lourds","monster":"chevalier","group":"heavy","kind":"activation","copies":1,"active":[false,true,true,true]},
+    {"id":"activation-gobelin","monster":"gobelin","kind":"activation","copies":1,"active":[false,true,true,true]}
+  ]
+}

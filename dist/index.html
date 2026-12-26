@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c60">
+  <title>Monster Invasion</title>
+  <meta name="description" content="Expérience collective, fouilles et apparitions pour une aventure coopérative.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game-data.js"></script>
+  <script defer src="draw-engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-level="0">
+  <main class="app">
+    <header>
+      <span class="brand">Monster Invasion</span>
+      <div class="header-actions">
+        <button id="sound" class="icon-button" aria-label="Désactiver le son" title="Son activé"><span aria-hidden="true">♪</span></button>
+        <button id="settings-open" class="icon-button" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span></button>
+      </div>
+    </header>
+    <section class="xp-section" aria-label="Expérience collective">
+      <div class="level-line"><span class="level-mark"></span><span id="level-name">Niveau bleu</span><span class="level-divider"></span><span id="players-label">4 joueurs</span></div>
+      <div class="counter">
+        <button class="xp-button minus" id="minus" aria-label="Retirer un point d'expérience">−</button>
+        <div class="xp-readout" aria-live="polite" aria-atomic="true"><span id="xp-value">0</span><span class="xp-unit">XP collective</span></div>
+        <button class="xp-button plus" id="plus" aria-label="Ajouter un point d'expérience">+</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label"><span id="next-level">Prochain niveau : jaune</span><span id="next-xp">0 / 28 XP</span></div>
+      <div class="danger-track" id="danger-track" aria-hidden="true"></div>
+    </section>
+    <div class="actions">
+      <button id="search" class="action action-search" disabled><span aria-hidden="true" class="action-icon">✦</span><span>Fouiller</span></button>
+      <button id="spawn" class="action action-spawn" disabled><span aria-hidden="true" class="action-icon">⚔</span><span>Apparition</span></button>
+    </div>
+    <section id="result" class="result" aria-live="polite" aria-atomic="true">
+      <div class="empty">
+        <div class="empty-symbol" aria-hidden="true">✦</div>
+        <h2>À l’aventure !</h2>
+        <p>Choisissez une fouille ou une apparition.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <div class="dialog-head"><h2>Paramètres</h2><button class="close" value="cancel" aria-label="Fermer">×</button></div>
+      <label for="players">Nombre de joueurs</label>
+      <div class="player-select" id="players"></div>
+      <p class="settings-note" id="thresholds"></p>
+      <label class="sound-setting"><span>Gong de changement de niveau</span><input type="checkbox" id="sound-check"></label>
+      <details class="start-gear"><summary>Équipement de départ</summary><div id="start-list"></div></details>
+      <details class="start-gear"><summary>Bestiaire · 49 figurines</summary><div id="stock-list"></div><p class="settings-note stock-note">Stock total pour référence ; les figurines présentes sur le plateau ne sont pas comptées automatiquement.</p></details>
+      <button type="button" class="vault-button" id="vault" disabled>◆ Tirer un trésor de crypte</button>
+      <button type="button" class="reset-button" id="reset">Nouvelle partie (remettre l’XP à zéro)</button>
+      <button class="done" value="ok">Fermer</button>
+    </form>
+  </dialog>
+  <div id="level-toast" class="level-toast" role="status" hidden></div>
+</body>
+</html>
