@@ -144,3 +144,20 @@ body.level-changed .xp-section { animation: levelpulse .65s ease-out; }
 .variants a:is(:hover,:focus-visible){outline:2px solid #925a23}
 .variants img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 .help-link{display:grid;place-items:center;text-decoration:none;font-weight:800}
+
+.rush-warning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffe7e7;
+  color: #861824;
+  border-top: 3px solid #b42434;
+  font-size: clamp(17px, 4.7vw, 21px);
+  line-height: 1.25;
+}
+.rush-warning-icon {
+  flex: none;
+  font-size: 1.4em;
+  line-height: 1;
+}

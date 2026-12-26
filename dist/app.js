@@ -184,7 +184,18 @@ function renderResult(animate=false){
     const activation=r.type==="activation", ambush=r.type==="ambush";
     name.append(el("p","result-type",activation?"Activation supplémentaire":ambush?"Embuscade":r.abomination?"Abomination":r.rush?"Apparition + activation":"Apparition"),el("h2","result-name",activation?m.plural:r.count===1?displayName:m.plural));
     caption.append(name,el("div","count",activation?"Tous":"×"+r.count));wrap.append(visual,caption);
-    if(activation||r.rush||ambush)wrap.append(el("div","urgent-effect",activation?"Tous les "+m.plural.toLowerCase()+" déjà présents s’activent immédiatement.":ambush?"Placez le monstre dans la zone fouillée.":"Les nouveaux monstres s’activent immédiatement."));
+    if (r.rush) {
+      const warning = el("div", "urgent-effect rush-warning");
+      const icon = el("span", "rush-warning-icon", "⚠");
+      icon.setAttribute("aria-hidden", "true");
+      warning.append(icon, el("strong", "", "Les nouveaux monstres s’activent immédiatement."));
+      wrap.append(warning);
+    } else if (activation || ambush) {
+      const message = activation
+        ? "Tous les " + m.plural.toLowerCase() + " déjà présents s’activent immédiatement."
+        : "Placez le monstre dans la zone fouillée.";
+      wrap.append(el("div", "urgent-effect", message));
+    }
     root.replaceChildren(wrap);
   }else if(r?.type==="empty"){
     const empty=el("div","empty");const symbol=el("div","empty-symbol","✓");symbol.setAttribute("aria-hidden","true");empty.append(symbol,el("h2","","Aucun monstre"),el("p","","Rien ne se passe dans cette zone."));root.replaceChildren(empty);
