@@ -122,7 +122,7 @@ function vault(){
   if(!vaultIds.length)return;
   const draw=engine.take(state.vaultPile,vaultIds);
   state.vaultPile=draw.remaining;
-  state.result={type:"loot",index:draw.id,pool:"vault"};save();renderResult(true);$("settings").close();
+  state.result={type:"loot",index:draw.id,pool:"vault"};save();renderResult(true);
 }
 function el(tag,cls,content){const item=document.createElement(tag);if(cls)item.className=cls;if(content!==undefined)item.textContent=content;return item;}
 // Pictograms for the same four equipment characteristics on loot and starting gear.

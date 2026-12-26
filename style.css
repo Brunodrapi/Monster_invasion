@@ -39,9 +39,10 @@ header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space
 .danger-segment { height:5px; flex:1; opacity:.34; border-radius:8px; position:relative; }
 .danger-segment.reached { opacity:1; }
 .danger-segment.current::after { content:""; position:absolute; inset:-3px; border:1px solid #ffffffaa; border-radius:8px; }
-.actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
-.action { border-radius:17px; color:#20272a; background:#e9dfc5; display:flex; align-items:center; justify-content:center; gap:10px; min-height:72px; font-size:clamp(17px, 4.7vw, 23px); font-weight:750; box-shadow:0 4px 0 #0005; transition:transform .1s; }
+.actions { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }
+.action { border-radius:17px; color:#20272a; background:#e9dfc5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:10px 4px; min-height:80px; font-size:clamp(15px, 4.2vw, 22px); font-weight:750; box-shadow:0 4px 0 #0005; transition:transform .1s; }
 .action-spawn { background:#272329; color:#fff; border:1px solid #ffffff40; }
+.action-vault { background:#e8b93f; }
 .action-icon { font-size:27px; line-height:1; }
 .result { background:#f7f1e4; color:#252323; border-radius:22px; overflow:hidden; min-height:270px; box-shadow:0 7px 25px #00000026; }
 .empty { padding:45px 20px; text-align:center; min-height:270px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
@@ -93,8 +94,6 @@ body.level-changed .xp-section { animation: levelpulse .65s ease-out; }
 .spawn-result .count{font-size:clamp(28px,8vw,41px)}
 
 .defense-score{font-size:27px;font-weight:800;color:#4f493a;border-left:4px solid #ab9465;padding-left:14px}
-.vault-button{min-height:48px;border-radius:10px;font-weight:700;color:#443318;background:#f0dfab;padding:10px}
-.vault-button:disabled{opacity:.5}
 .start-gear{color:#352d21;border:1px solid #ded5c2;border-radius:10px;padding:12px}
 .start-gear summary{cursor:pointer;font-weight:700}
 .starting-item{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #dfd6c6;font-size:14px}
