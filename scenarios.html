@@ -1,19 +1,38 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scénarios · Monster Invasion</title>
-  <link rel="stylesheet" href="aide.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scénarios · Monster Invasion</title>
+<link rel="stylesheet" href="aide.css">
+<script defer src="scenarios-data.js"></script>
+<script defer src="scenarios.js"></script>
 </head>
 <body>
-  <header><a href="./">‹ Retour au jeu</a><a href="aide.html">Aide de jeu</a></header>
-  <main>
-    <div class="intro">
-      <h1>Scénarios</h1>
-    </div>
+<nav class="tabs" aria-label="Pages"><a href="./">Jeu</a><a href="scenarios.html" aria-current="page">Scénarios</a><a href="heros.html">Héros</a><a href="aide.html">Aide</a></nav>
+<main id="list">
+<div class="intro"><h1>Scénarios</h1></div>
+<section><h2>La chute de Valdorme</h2>
+<p>Le royaume de Valdorme vivait en paix, adossé aux montagnes. Sous sa citadelle, une porte scellée depuis mille ans retenait ce que les anciens rois avaient vaincu. Il y a trois nuits, les sceaux ont cédé. On appelle cela <b>la Brèche</b>.</p>
+<p>Orcs, gobelins, Fimirs et morts sans repos ont déferlé sur le pays. L’armée a tenu une heure. Vous êtes pris au piège à Hautebrume, la dernière ville avant la frontière, et personne ne viendra vous chercher. Trouvez à manger, trouvez des armes, sauvez qui vous pouvez. Et survivez jusqu’au matin.</p></section>
+<div id="missions" class="missions"></div>
+<section id="communes"><h2>Règles communes</h2>
+<p>La règle propre à un scénario l’emporte toujours sur celles-ci.</p>
+<dl>
+<dt>Dalles</dt><dd>Orientez chaque dalle comme sur le plan. On passe librement d’une rue à l’autre et entre deux pièces reliées. Entre une rue et une pièce, il faut une porte.</dd>
+<dt>Objectif</dt><dd>1 action dans sa zone pour le prendre. Il rapporte <b>5 XP</b> au compteur commun.</dd>
+<dt>Coffre</dt><dd>1 action dans sa zone pour l’ouvrir. Tirez un trésor de crypte (dans le jeu, ⚙ puis « Tirer un trésor de crypte »), puis réorganisez votre équipement gratuitement.</dd>
+<dt>Invasions</dt><dd>À chaque phase de renforts, faites un tirage par invasion active, dans l’ordre des numéros. Les invasions bleue et verte sont inactives au départ et passent après les autres.</dd>
+<dt>Ombres</dt><dd>À la première ouverture d’un bâtiment, faites un tirage dans chacune de ses pièces marquées d’une ombre.</dd>
+<dt>Sortie</dt><dd>Un héros peut quitter le plateau à la fin de son tour s’il est dans cette zone et qu’elle ne contient aucun monstre.</dd>
+<dt>Feu</dt><dd>Une fiole incendiaire, une Flamme magique ou une Boule de feu. Pour enflammer une zone, dépensez 1 action et l’objet, à portée 0–1. Aucun jet de dé.</dd>
+<dt>Compagnon</dt><dd>Prenez un héros non joué ou, à défaut, un pion. Il suit son héros partout, n’a ni action ni équipement, et peut être confié à un autre héros lors d’un échange. Il meurt à la première blessure, et la partie est alors perdue.</dd>
+<dt>Chariot</dt><dd>Utilisez un pion. Il porte 1 conducteur et 3 passagers et reste dans les rues. Monter, descendre ou changer de place coûte 1 action. On ne monte pas s’il y a un monstre dans la zone. Pour 1 action, le conducteur avance d’1 zone sans attaquer, ou de 2 zones en chargeant : dans chaque zone traversée avec des monstres, lancez 3 dés, 4+, 2 dégâts.</dd>
+<dt>Chariot d’armurier</dt><dd>On peut le fouiller autant qu’on veut, une fois par tour et par héros. Appuyez sur « Fouiller » jusqu’à obtenir une arme. Une embuscade arrête la fouille.</dd>
+<dt>Défaite</dt><dd>Vous perdez si tous les héros meurent ou si l’objectif devient impossible.</dd>
+</dl></section>
     <section aria-labelledby="quartier">
-      <h2 id="quartier">Le quartier des vivres</h2>
+      <h2 id="quartier">Scénario maison : Le quartier des vivres</h2>
       <p><strong>Victoire.</strong> Récupérez les quatre réserves et faites sortir tous les héros.</p>
       <h3>Mise en place</h3>
       <ul>
@@ -33,6 +52,7 @@
       </details>
       <p>Le montage et le plan de la version préparée se trouvent dans la <a class="section-link" href="https://chatgpt.com/c/6b2cce81-50cc-83eb-9852-187b3aad0a64">discussion de préparation</a>.</p>
     </section>
-  </main>
-</body>
-</html>
+<footer>Missions adaptées de Zombicide 2<sup>e</sup> édition et des dalles de Zombicide Black Plague. Projet de joueurs, sans lien avec l’éditeur.</footer>
+</main>
+<main id="detail" hidden></main>
+</body></html>

@@ -9,10 +9,10 @@
 <script defer src="aide.js"></script>
 </head>
 <body>
-<header><a href="./">‹ Retour au jeu</a><span id="party"></span></header>
+<nav class="tabs" aria-label="Pages"><a href="./">Jeu</a><a href="scenarios.html">Scénarios</a><a href="heros.html">Héros</a><a href="aide.html" aria-current="page">Aide</a></nav>
 <main>
-<div class="intro"><img src="assets/gobelin-1.webp" alt=""><h1>Aide de jeu</h1><p>3 PV par héros · 3 actions au départ</p></div>
-<nav aria-label="Accès rapide"><a href="#tour">Tour</a><a href="#combat">Combat</a><a href="#invasion">Apparitions</a><a href="#xp">XP</a><a href="#monstres">Bestiaire</a><a href="scenarios.html">Scénarios</a></nav>
+<div class="intro"><img src="assets/gobelin-1.webp" alt=""><h1>Aide de jeu</h1><p>3 PV par héros · 3 actions au départ · <span id="party"></span></p></div>
+<nav aria-label="Accès rapide"><a href="#tour">Tour</a><a href="#combat">Combat</a><a href="#invasion">Apparitions</a><a href="#xp">XP</a><a href="#monstres">Bestiaire</a></nav>
 <section id="tour"><h2>Un tour de jeu</h2>
 <ol><li><b>Héros.</b> Jouez chaque héros à tour de rôle. Dépensez ses actions pour avancer de zone en zone, attaquer, lancer un sort, ouvrir une porte, fouiller, échanger de l’équipement ou accomplir un objectif.</li>
 <li><b>Monstres.</b> Activez les ennemis présents. Ils attaquent les héros dans leur zone ou se déplacent vers leur cible. Les groupes restent ensemble lors des déplacements. Les gobelins et les Fimirs ont deux actions par activation, les autres monstres une seule.</li>
