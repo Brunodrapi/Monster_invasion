@@ -80,14 +80,17 @@ function updateXP(delta){
   const before=levelFor();state.xp=Math.max(0,Math.min(999999,state.xp+delta));save();renderXP();
   if(levelFor()!==before)announceLevel(levelFor());
 }
-function randomArtIndex(key){
+function randomArtIndex(key,count=1){
   const m=D.monsters[key];
-  return m?.arts?.length?Math.floor(Math.random()*m.arts.length):0;
+  if(!m?.arts?.length)return 0;
+  const choices=m.arts.map((_,i)=>i).filter(i=>!m.variants||m.variants[i].stock>=count);
+  return choices.length?choices[Math.floor(Math.random()*choices.length)]:0;
 }
+function xpText(m){return m.xp+" XP · "+m.actions+" action"+(m.actions>1?"s":"");}
 function withArt(result){
-  if(result.key)result.artIndex??=randomArtIndex(result.key);
+  if(result.key)result.artIndex??=randomArtIndex(result.key,result.count);
   if(result.group&&D.activationGroups[result.group]){
-    result.groupArtIndices=D.activationGroups[result.group].monsters.map(randomArtIndex);
+    result.groupArtIndices=D.activationGroups[result.group].monsters.map(key=>randomArtIndex(key));
   }
   return result;
 }
@@ -97,7 +100,7 @@ function spawn(){
   const draw=engine.take(state.spawnPile,spawnIds);
   state.spawnPile=draw.remaining;
   const entry=spawnEntries.find(e=>e.id===draw.id);
-  let result=engine.resolve(entry,levelFor());
+  let result=engine.resolve(entry,levelFor(),D);
   if(result.type==="spawn"&&result.key==="abomination"){
     const boss=engine.take(state.abominationPile,abominationIds);
     state.abominationPile=boss.remaining;
@@ -168,7 +171,7 @@ function renderResult(animate=false){
     caption.append(name,el("div","count","Tous"));wrap.append(visual,caption,el("div","urgent-effect",group.detail));root.replaceChildren(wrap);
   }else if((r?.type==="spawn"||r?.type==="activation"||r?.type==="ambush")&&D.monsters[r.key]){
     const m=D.monsters[r.key], wrap=el("div","spawn-result"),visual=el("div","spawn-image");
-    const displayName=r.key==="dragon"&&r.artIndex===1?"Hydre":m.name;
+    const variant=r.type==="activation"?m:m.variants?.[r.artIndex]||m, displayName=variant.name;
     const art=el("img","monster-art"); art.src=artFor(m,r.artIndex);art.alt=displayName;visual.append(art);
     const monsterStats=el("div","monster-stats");
     for(const [label,amount,symbol,cls] of [["PV",m.pv,"♥","hearts"],["Défense",m.defense,"🛡️","shields"]]){
@@ -182,21 +185,17 @@ function renderResult(animate=false){
     visual.append(monsterStats);
     const caption=el("div","result-caption"),name=el("div");
     const activation=r.type==="activation", ambush=r.type==="ambush";
-    name.append(el("p","result-type",activation?"Activation supplémentaire":ambush?"Embuscade":r.abomination?"Abomination":r.rush?"Apparition + activation":"Apparition"),el("h2","result-name",activation?m.plural:r.count===1?displayName:m.plural));
+    name.append(el("p","result-type",activation?"Activation supplémentaire":ambush?"Embuscade":r.abomination?"Abomination":"Apparition"),el("h2","result-name",activation?m.plural:r.count===1?displayName:variant.plural),el("p","monster-rewards",xpText(m)+(r.count>1?" par monstre":"")));
     caption.append(name,el("div","count",activation?"Tous":"×"+r.count));wrap.append(visual,caption);
-    if (r.rush) {
-      const warning = el("div", "urgent-effect rush-warning");
-      const icon = el("span", "rush-warning-icon", "⚠");
-      icon.setAttribute("aria-hidden", "true");
-      warning.append(icon, el("strong", "", "Les nouveaux monstres s’activent immédiatement."));
-      wrap.append(warning);
-    } else if (activation || ambush) {
+    if (activation || ambush) {
       const message = activation
         ? "Tous les " + m.plural.toLowerCase() + " déjà présents s’activent immédiatement."
         : "Placez le monstre dans la zone fouillée.";
       wrap.append(el("div", "urgent-effect", message));
     }
     root.replaceChildren(wrap);
+  }else if(r?.type==="double"){
+    const box=el("div","empty");const symbol=el("div","empty-symbol","×2");symbol.setAttribute("aria-hidden","true");box.append(symbol,el("h2","","Double apparition"),el("p","","Aucun monstre dans cette zone. Appuyez deux fois sur « Apparition » pour la zone suivante."));root.replaceChildren(box);
   }else if(r?.type==="empty"){
     const empty=el("div","empty");const symbol=el("div","empty-symbol","✓");symbol.setAttribute("aria-hidden","true");empty.append(symbol,el("h2","","Aucun monstre"),el("p","","Rien ne se passe dans cette zone."));root.replaceChildren(empty);
   }else if(r?.type==="loot"&&(r.pool==="vault"?D.vault:D.loot)[r.index]){
@@ -230,16 +229,19 @@ function renderSettings(){
   stockList.replaceChildren(...D.monsterOrder.map(key=>{
     const m=D.monsters[key],row=el("div","stock-item");
     const gallery=el("div","variants");
-    m.arts.forEach((path)=>{
+    m.arts.forEach((path,i)=>{
       const link=el("a",""), image=el("img","");
       link.href=image.src=path;
       link.target="_blank";
       link.rel="noopener";
-      image.alt=path.endsWith("dragon-2.webp")?"Hydre":path.includes("chevalier-squelette")?"Chevalier squelette":m.name;
+      image.alt=m.variants?.[i].name||m.name;
       image.loading="lazy";
       link.append(image);gallery.append(link);
     });
-    row.append(el("span","",m.plural),el("strong","",String(m.stock)),gallery);
+    const label=el("span","",m.plural);
+    label.append(el("small","monster-rewards",xpText(m)));
+    if(m.variants)label.append(el("small","monster-rewards",m.variants.map(v=>v.stock+" "+(v.stock>1?v.plural:v.name).toLowerCase()).join(", ")));
+    row.append(label,el("strong","",String(m.stock)),gallery);
     return row;
   }));
   renderSound();
@@ -262,13 +264,13 @@ async function initializeDraws(){
     const responses=await Promise.all([fetch("apparitions.json"),fetch("equipements.json")]);
     if(responses.some(r=>!r.ok))throw Error("Configuration indisponible");
     const [spawnConfig,lootConfig]=await Promise.all(responses.map(r=>r.json()));
-    spawnEntries=engine.expand(spawnConfig);
+    spawnEntries=spawnConfig.cards;
     spawnIds=spawnEntries.map(e=>e.id);
     D.loot=lootConfig.items.flatMap(item=>Array.from({length:item.copies||1},()=>item));
     D.vault=lootConfig.vault||[];D.starting=lootConfig.starting||[];
     lootIds=D.loot.map((_,i)=>i);vaultIds=D.vault.map((_,i)=>i);
     if(state.spawnVersion!==spawnConfig.version){state.spawnPile=[];state.abominationPile=[];state.spawnVersion=spawnConfig.version;
-      if(state.result?.key==="chevalier_squelette"){state.result.key="chevalier";state.result.artIndex=3;}}
+      if(state.result?.key==="chevalier_squelette"){state.result.key="chevalier";state.result.artIndex=1;}}
     if(state.lootVersion!==lootConfig.version){
       state.lootPile=[];state.vaultPile=[];state.lootVersion=lootConfig.version;
       if(state.result?.type==="loot")state.result=null;

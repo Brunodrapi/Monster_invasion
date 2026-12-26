@@ -1,6 +1,6 @@
 # Monster Invasion
 
-Compagnon de jeu en français pour suivre l’expérience collective et tirer les apparitions, les fouilles et les trésors. Cette version reprend le Compagnon de quête v6 et conserve les règles de tirage et les 49 figurines.
+Compagnon de jeu en français pour suivre l’expérience collective et tirer les apparitions, les fouilles et les trésors. Cette version reprend le Compagnon de quête v6 et conserve les 49 figurines. Les apparitions suivent les schémas des cartes d’invasion ([apparitions.json](apparitions.json)).
 
 ## Jouer en ligne
 

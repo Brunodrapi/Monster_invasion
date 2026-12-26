@@ -18,3 +18,12 @@ for (const key of abominations) {
   assert.equal(monsters[key].pv, 1, key);
   assert.equal(monsters[key].defense, 3, key);
 }
+assert.deepEqual(Object.fromEntries(monsterOrder.map(key => [key, monsters[key].xp])), {
+  squelette: 1, momie: 2, zombie: 1, gobelin: 1, orc: 3, fimir: 3, chevalier: 3, troll: 5, dragon: 5, gargouille: 5
+});
+assert.equal(monsters.fimir.actions, 2);
+assert.equal(monsters.chevalier.variants[1].stock, 2);
+for (const { variants, arts, stock } of families.filter(m => m.variants)) {
+  assert.equal(variants.length, arts.length);
+  assert.equal(variants.reduce((n, v) => n + v.stock, 0), stock);
+}

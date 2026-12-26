@@ -35,6 +35,8 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 1,
+      "xp": 1,
+      "actions": 2,
       "stock": 10
     },
     "orc": {
@@ -45,6 +47,8 @@ window.QUEST_DATA = {
       ],
       "pv": 3,
       "defense": 1,
+      "xp": 3,
+      "actions": 1,
       "stock": 12
     },
     "squelette": {
@@ -55,6 +59,8 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 1,
+      "xp": 1,
+      "actions": 1,
       "stock": 2
     },
     "fimir": {
@@ -65,6 +71,8 @@ window.QUEST_DATA = {
       ],
       "pv": 3,
       "defense": 2,
+      "xp": 3,
+      "actions": 2,
       "stock": 7
     },
     "chevalier": {
@@ -76,7 +84,13 @@ window.QUEST_DATA = {
       ],
       "pv": 3,
       "defense": 2,
-      "stock": 8
+      "xp": 3,
+      "actions": 1,
+      "stock": 8,
+      "variants": [
+        {"name": "Guerrier du chaos", "plural": "Guerriers du chaos", "stock": 6},
+        {"name": "Chevalier squelette", "plural": "Chevaliers squelettes", "stock": 2}
+      ]
     },
     "troll": {
       "name": "Troll",
@@ -86,6 +100,8 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 3,
+      "xp": 5,
+      "actions": 1,
       "stock": 2
     },
     "momie": {
@@ -96,6 +112,8 @@ window.QUEST_DATA = {
       ],
       "pv": 2,
       "defense": 1,
+      "xp": 2,
+      "actions": 1,
       "stock": 3
     },
     "zombie": {
@@ -106,6 +124,8 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 1,
+      "xp": 1,
+      "actions": 1,
       "stock": 2
     },
     "dragon": {
@@ -117,7 +137,13 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 3,
-      "stock": 2
+      "xp": 5,
+      "actions": 1,
+      "stock": 2,
+      "variants": [
+        {"name": "Dragon", "plural": "Dragons", "stock": 1},
+        {"name": "Hydre", "plural": "Hydres", "stock": 1}
+      ]
     },
     "gargouille": {
       "name": "Gargouille",
@@ -127,8 +153,16 @@ window.QUEST_DATA = {
       ],
       "pv": 1,
       "defense": 3,
+      "xp": 5,
+      "actions": 1,
       "stock": 1
     }
+  },
+  // Familles des cartes d’invasion : le monstre est choisi au tirage selon son stock.
+  "spawnGroups": {
+    "ordinary": ["orc", "squelette", "momie", "zombie"],
+    "heavy": ["fimir", "chevalier"],
+    "fast": ["gobelin"]
   },
   "activationGroups": {
     "ordinary": {

@@ -1,17 +1,6 @@
 /* Pioche virtuelle : identifiants uniques, mélange sans remise, état sérialisable. */
 (function(host){
   "use strict";
-  function expand(config){
-    const deck=[];
-    for(const g of config.groups){
-      if(g.kind==="activation"){
-        for(let i=0;i<g.copies;i++)deck.push({id:g.id+"-"+i,monster:g.monster,kind:g.kind,active:g.active,group:g.group});
-      }else{
-        g.variants.forEach((counts,i)=>deck.push({id:g.id+"-"+i,monster:g.monster,kind:g.kind,counts}));
-      }
-    }
-    return deck;
-  }
   function shuffled(ids,random=Math.random){
     const a=ids.slice();
     for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -25,11 +14,17 @@
     const remaining=pile.slice();
     return {id:remaining.pop(),remaining};
   }
-  function resolve(entry,level){
-    if(entry.kind==="activation")return entry.active[level]?{type:"activation",key:entry.monster,level,group:entry.group}:{type:"empty",level};
-    const count=entry.counts[level];
-    return count>0?{type:"spawn",key:entry.monster,count,level,rush:entry.kind==="rush"}:{type:"empty",level};
+  // Le groupe « abomination » reste tel quel : sa pioche séparée est gérée par l’application.
+  function resolve(card,level,data,random=Math.random){
+    if(card.kind==="double")return {type:"double",level};
+    if(card.kind==="activation")return card.active[level]?{type:"activation",key:card.monster,level,group:card.group}:{type:"empty",level};
+    const line=card.levels[level];
+    if(!line)return {type:"empty",level};
+    const [group,count]=line;
+    if(group==="abomination")return {type:"spawn",key:group,count,level};
+    const choices=data.spawnGroups[group].filter(key=>data.monsters[key].stock>=count);
+    return {type:"spawn",key:choices[Math.floor(random()*choices.length)],count,level};
   }
-  const engine={expand,shuffled,isValidPile,take,resolve};
+  const engine={shuffled,isValidPile,take,resolve};
   if(typeof module!=="undefined"&&module.exports)module.exports=engine;else host.QUEST_DRAW=engine;
 })(typeof window!=="undefined"?window:globalThis);

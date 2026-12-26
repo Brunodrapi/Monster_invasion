@@ -15,7 +15,7 @@
 <nav aria-label="Accès rapide"><a href="#tour">Tour</a><a href="#combat">Combat</a><a href="#invasion">Apparitions</a><a href="#xp">XP</a><a href="#monstres">Bestiaire</a><a href="scenarios.html">Scénarios</a></nav>
 <section id="tour"><h2>Un tour de jeu</h2>
 <ol><li><b>Héros.</b> Jouez chaque héros à tour de rôle. Dépensez ses actions pour avancer de zone en zone, attaquer, lancer un sort, ouvrir une porte, fouiller, échanger de l’équipement ou accomplir un objectif.</li>
-<li><b>Monstres.</b> Activez les ennemis présents. Ils attaquent les héros dans leur zone ou se déplacent vers leur cible. Les groupes restent ensemble lors des déplacements. Les gobelins sont les monstres rapides.</li>
+<li><b>Monstres.</b> Activez les ennemis présents. Ils attaquent les héros dans leur zone ou se déplacent vers leur cible. Les groupes restent ensemble lors des déplacements. Les gobelins et les Fimirs ont deux actions par activation, les autres monstres une seule.</li>
 <li><b>Renforts.</b> Suivez l’ordre des points d’invasion du scénario. Appuyez une fois sur « Apparition » par point actif. Résolvez chaque résultat avant de passer au suivant.</li></ol>
 <details><summary>Portes et zones d’ombre</summary><p>Équipez une arme portant le symbole d’ouverture. Dépensez <b>1 action</b> pour ouvrir la porte, sans jet de dé. À la première ouverture du bâtiment, résolvez immédiatement un tirage dans chacune de ses pièces marquées d’une ombre. Les autres pièces ne déclenchent rien.</p></details>
 <details><summary>Fouilles, équipement et crypte</summary><p>Une fois par tour et par héros, dépensez une action dans une pièce sans monstre pour fouiller. Appuyez sur « Fouiller ». En cas d’embuscade, placez un squelette dans la zone fouillée.</p><p>Notez les objets au crayon sur la fiche du héros, dans les mains, sur le corps ou dans le sac. Les sorts de combat fonctionnent comme les armes et sont à usage unique. Effacez le sort après l’avoir lancé. Les paramètres donnent accès à l’équipement de départ et au tirage séparé des trésors de crypte.</p></details>
@@ -28,19 +28,19 @@
 </section>
 <section id="invasion"><h2>Lire un tirage</h2>
 <dl><dt>Apparition</dt><dd>Placez le nombre indiqué de figurines du même type dans la zone concernée. Si le résultat est « Aucun monstre », passez à la zone suivante.</dd>
-<dt>Apparition + activation</dt><dd>Placez les renforts puis activez immédiatement ces nouvelles figurines.</dd>
+<dt>Double apparition</dt><dd>Ne placez aucun monstre dans cette zone. Appuyez deux fois sur « Apparition » pour la zone suivante.</dd>
 <dt>Activation supplémentaire</dt><dd>Activez tous les monstres du groupe indiqué déjà sur le plateau, sans ajouter de figurines. Dès le jaune, ce tirage peut concerner les monstres ordinaires (orcs, squelettes, momies et zombies), les lourds (Fimirs et guerriers du chaos) ou les gobelins.</dd>
 <dt>Abomination</dt><dd>Placez la créature tirée parmi les deux trolls, le dragon rouge, l’hydre et la gargouille. Chaque abomination a <b>1 PV et 3 de défense</b>. Une touche de fiole incendiaire suffit à l’éliminer. Il n’y a pas de nécromancien.</dd></dl>
-<p>Chaque pioche se remélange quand elle est vide. Vérifiez les figurines disponibles sur la table, car l’application ne décompte pas celles en jeu.</p>
+<p>La pioche compte 48 cartes : 36 invasions, 4 activations supplémentaires et 8 doubles apparitions. Chaque pioche se remélange quand elle est vide. Vérifiez les figurines disponibles sur la table, car l’application ne décompte pas celles en jeu.</p>
 </section>
-<section id="xp"><h2>Expérience collective</h2><p>Ajoutez les gains de toute l’équipe au compteur commun. Tous les héros progressent ensemble. Le niveau du groupe détermine aussi les apparitions. Utilisez + et − pour tenir le compte.</p>
+<section id="xp"><h2>Expérience collective</h2><p>Ajoutez les gains de toute l’équipe au compteur commun. Chaque monstre éliminé rapporte l’XP indiquée dans le <a class="section-link" href="#monstres">bestiaire</a>. Tous les héros progressent ensemble. Le niveau du groupe détermine aussi les apparitions. Utilisez + et − pour tenir le compte.</p>
 <table><thead><tr><th>Niveau</th><th>XP du groupe</th><th>Par héros</th></tr></thead><tbody id="levels"></tbody></table>
 <p>Les seuils correspondent à 7, 19 et 43 XP multipliés par le nombre de joueurs. Cochez les compétences choisies sur chaque fiche.</p></section>
 <section id="monstres"><h2>Bestiaire</h2>
-<table><thead><tr><th>Monstre</th><th>PV</th><th>Déf.</th><th>Stock</th></tr></thead><tbody id="list"></tbody></table>
-<p>Les chevaliers squelettes sont inclus dans le stock de 8 guerriers du chaos. Le squelette à la faux fait partie des monstres ordinaires.</p></section>
+<table><thead><tr><th>Monstre</th><th>PV</th><th>Déf.</th><th>Act.</th><th>XP</th><th>Stock</th></tr></thead><tbody id="list"></tbody></table>
+<p>Act. indique le nombre d’actions par activation, XP le gain par monstre éliminé. Les 2 chevaliers squelettes s’activent avec les 6 guerriers du chaos. Le squelette à la faux fait partie des monstres ordinaires.</p></section>
 <section id="a-confirmer"><h2>À confirmer avant la partie</h2>
-<p>Fixez le gain d’XP par monstre et le moment exact de la régénération. La discussion laisse deux options ouvertes, après chaque héros ou à la fin de leur phase commune.</p>
+<p>Fixez le moment exact de la régénération. La discussion laisse deux options ouvertes, après chaque héros ou à la fin de leur phase commune.</p>
 <p>Le bestiaire ci-dessus reprend les valeurs de l’application. Le premier tableau donnait au Fimir 2 PV et 1 de défense et au guerrier du chaos 2 PV et 2 de défense. Les valeurs actuelles sont de 3 PV et 2 de défense pour chacun.</p>
 </section>
 <footer><a href="https://chatgpt.com/c/6b2cce81-50cc-83eb-9852-187b3aad0a64">Discussion de préparation</a></footer>

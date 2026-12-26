@@ -16,7 +16,7 @@ data.levels.forEach(({name,threshold,color},i)=>{
   label.style.borderLeft = '5px solid '+color;
 });
 function addMonsterRow(name, monster, art, stock) {
-  const label = addRow('list', [name, monster.pv, monster.defense, stock]);
+  const label = addRow('list', [name, monster.pv, monster.defense, monster.actions, monster.xp, stock]);
   const image = new Image();
   image.src = art;
   image.alt = '';
@@ -24,9 +24,8 @@ function addMonsterRow(name, monster, art, stock) {
 }
 for (const key of data.monsterOrder) {
   const monster = data.monsters[key];
-  const name = key === 'dragon' ? 'Dragon et hydre' : monster.name;
-  addMonsterRow(name, monster, monster.arts[0], monster.stock);
-  if (key === 'chevalier') {
-    addMonsterRow('Chevalier squelette', monster, monster.arts[1], 'Inclus');
-  }
+  monster.arts.forEach((art, i) => {
+    const variant = monster.variants?.[i] ?? monster;
+    addMonsterRow(variant.name, monster, art, variant.stock);
+  });
 }

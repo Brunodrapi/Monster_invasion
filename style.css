@@ -147,19 +147,5 @@ body.level-changed .xp-section { animation: levelpulse .65s ease-out; }
 .help-link{text-decoration:none;font-weight:800}
 .help-link:focus-visible{outline:3px solid white;outline-offset:3px}
 
-.rush-warning {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #ffe7e7;
-  color: #861824;
-  border-top: 3px solid #b42434;
-  font-size: clamp(17px, 4.7vw, 21px);
-  line-height: 1.25;
-}
-.rush-warning-icon {
-  flex: none;
-  font-size: 1.4em;
-  line-height: 1;
-}
+.monster-rewards{margin:4px 0 0;color:#685f52;font-size:14px}
+.stock-item small{display:block}
