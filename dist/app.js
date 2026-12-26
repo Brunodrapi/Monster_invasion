@@ -2,11 +2,11 @@
 const D = window.QUEST_DATA;
 const engine=window.QUEST_DRAW;
 let spawnEntries=[],spawnIds=[],lootIds=[],vaultIds=[];
-const abominationFigures=D.abominations.flatMap(key=>Array.from({length:D.monsters[key].stock},(_,i)=>({id:key+"-"+i,key})));
+const abominationFigures=D.abominations.flatMap(key=>Array.from({length:D.monsters[key].stock},(_,i)=>({id:key+"-"+i,key,index:i})));
 const abominationIds=abominationFigures.map(f=>f.id);
 D.loot=[];D.vault=[];D.starting=[];
 const $ = id => document.getElementById(id);
-const KEY = "monster-invasion-v1";
+const KEY = "compagnon-quete-v1";
 const defaults = {xp:0, players:4, sound:true, result:null, spawnPile:[], lootPile:[], vaultPile:[], abominationPile:[], spawnVersion:null, lootVersion:null};
 let state = {...defaults};
 try { const stored=JSON.parse(localStorage.getItem(KEY)); if(stored) state={...state,...stored}; } catch {}
@@ -85,7 +85,7 @@ function randomArtIndex(key){
   return m?.arts?.length?Math.floor(Math.random()*m.arts.length):0;
 }
 function withArt(result){
-  if(result.key)result.artIndex=randomArtIndex(result.key);
+  if(result.key)result.artIndex??=randomArtIndex(result.key);
   if(result.group&&D.activationGroups[result.group]){
     result.groupArtIndices=D.activationGroups[result.group].monsters.map(randomArtIndex);
   }
@@ -101,7 +101,9 @@ function spawn(){
   if(result.type==="spawn"&&result.key==="abomination"){
     const boss=engine.take(state.abominationPile,abominationIds);
     state.abominationPile=boss.remaining;
-    result.key=abominationFigures.find(f=>f.id===boss.id).key;
+    const figure=abominationFigures.find(f=>f.id===boss.id);
+    result.key=figure.key;
+    result.artIndex=figure.index % D.monsters[figure.key].arts.length;
     result.abomination=true;
   }
   state.result=withArt(result);save();renderResult(true);
@@ -166,7 +168,8 @@ function renderResult(animate=false){
     caption.append(name,el("div","count","Tous"));wrap.append(visual,caption,el("div","urgent-effect",group.detail));root.replaceChildren(wrap);
   }else if((r?.type==="spawn"||r?.type==="activation"||r?.type==="ambush")&&D.monsters[r.key]){
     const m=D.monsters[r.key], wrap=el("div","spawn-result"),visual=el("div","spawn-image");
-    const art=el("img","monster-art"); art.src=artFor(m,r.artIndex);art.alt=m.name;visual.append(art);
+    const displayName=r.key==="dragon"&&r.artIndex===1?"Hydre":m.name;
+    const art=el("img","monster-art"); art.src=artFor(m,r.artIndex);art.alt=displayName;visual.append(art);
     const monsterStats=el("div","monster-stats");
     for(const [label,amount,symbol,cls] of [["PV",m.pv,"♥","hearts"],["Défense",m.defense,"🛡️","shields"]]){
       const group=el("div","monster-stat");
@@ -179,7 +182,7 @@ function renderResult(animate=false){
     visual.append(monsterStats);
     const caption=el("div","result-caption"),name=el("div");
     const activation=r.type==="activation", ambush=r.type==="ambush";
-    name.append(el("p","result-type",activation?"Activation supplémentaire":ambush?"Embuscade":r.abomination?"Abomination":r.rush?"Apparition + activation":"Apparition"),el("h2","result-name",activation?m.plural:r.count===1?m.name:m.plural));
+    name.append(el("p","result-type",activation?"Activation supplémentaire":ambush?"Embuscade":r.abomination?"Abomination":r.rush?"Apparition + activation":"Apparition"),el("h2","result-name",activation?m.plural:r.count===1?displayName:m.plural));
     caption.append(name,el("div","count",activation?"Tous":"×"+r.count));wrap.append(visual,caption);
     if(activation||r.rush||ambush)wrap.append(el("div","urgent-effect",activation?"Tous les "+m.plural.toLowerCase()+" déjà présents s’activent immédiatement.":ambush?"Placez le monstre dans la zone fouillée.":"Les nouveaux monstres s’activent immédiatement."));
     root.replaceChildren(wrap);
@@ -221,7 +224,7 @@ function renderSettings(){
       link.href=image.src=path;
       link.target="_blank";
       link.rel="noopener";
-      image.alt=path.includes("chevalier-squelette")?"Chevalier squelette":m.name;
+      image.alt=path.endsWith("dragon-2.webp")?"Hydre":path.includes("chevalier-squelette")?"Chevalier squelette":m.name;
       image.loading="lazy";
       link.append(image);gallery.append(link);
     });

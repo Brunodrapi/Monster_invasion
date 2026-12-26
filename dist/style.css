@@ -143,3 +143,4 @@ body.level-changed .xp-section { animation: levelpulse .65s ease-out; }
 .variants a{display:block;background:#f6ead3;border-radius:10px;padding:4px}
 .variants a:is(:hover,:focus-visible){outline:2px solid #925a23}
 .variants img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.help-link{display:grid;place-items:center;text-decoration:none;font-weight:800}

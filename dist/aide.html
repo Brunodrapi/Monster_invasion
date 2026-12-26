@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide de jeu · Monster Invasion</title>
+<link rel="stylesheet" href="aide.css">
+<script defer src="game-data.js"></script>
+<script defer src="aide.js"></script>
+</head>
+<body>
+<header><a href="./">‹ Retour au jeu</a><span id="party"></span></header>
+<main>
+<div class="intro"><img src="assets/gobelin-1.webp" alt=""><h1>Aide de jeu</h1><p>3 PV par héros · 3 actions au départ</p></div>
+<nav aria-label="Accès rapide"><a href="#tour">Tour</a><a href="#combat">Combat</a><a href="#invasion">Apparitions</a><a href="#xp">XP</a><a href="#monstres">Bestiaire</a></nav>
+<section id="tour"><h2>Un tour de jeu</h2>
+<ol><li><b>Héros.</b> Jouez chaque héros à tour de rôle. Dépensez ses actions pour avancer de zone en zone, attaquer, lancer un sort, ouvrir une porte, fouiller, échanger de l’équipement ou accomplir un objectif.</li>
+<li><b>Monstres.</b> Activez les ennemis présents. Ils attaquent les héros dans leur zone ou se déplacent vers leur cible. Les gobelins sont les monstres rapides.</li>
+<li><b>Renforts.</b> Appuyez une fois sur « Apparition » par point d’invasion actif. Résolvez chaque résultat avant de passer au suivant.</li></ol>
+<details><summary>Portes et zones d’ombre</summary><p>Équipez une arme portant le symbole d’ouverture. Dépensez <b>1 action</b> pour ouvrir la porte, sans jet de dé. À la première ouverture du bâtiment, faites un tirage par zone marquée d’une ombre. Les autres pièces ne déclenchent rien.</p></details>
+<details><summary>Fouilles, équipement et crypte</summary><p>Une fois par tour et par héros, dépensez une action dans une pièce sans monstre pour fouiller. Appuyez sur « Fouiller ». En cas d’embuscade, placez un squelette dans la zone fouillée.</p><p>Notez les objets au crayon sur la fiche du héros, dans les mains, sur le corps ou dans le sac. Les paramètres donnent accès à l’équipement de départ et au tirage séparé des trésors de crypte.</p></details>
+</section>
+<section id="combat"><h2>Résoudre une attaque</h2>
+<p>Vérifiez la portée de l’arme ou du sort. La portée 0 désigne votre zone. Lancez le nombre de dés indiqué. Avec une précision de <b>4+</b>, chaque 4, 5 ou 6 touche.</p>
+<p>Comparez les dégâts d’une touche (bouclier cassé) à la défense du monstre (boucliers). Si les dégâts atteignent le seuil, retirez leur valeur entière aux PV du monstre. Sinon, la touche ne blesse pas. Le monstre ne lance aucun dé de défense.</p>
+<aside><b>Exemple · Fimir</b><br>Il a 3 PV et 2 de défense. Trois touches à 1 dégât ne le blessent pas. Deux touches à 2 dégâts dans le même tour l’éliminent.</aside>
+<p>Un monstre qui survit récupère ses PV. Infligez tous les dégâts nécessaires dans le même tour. Pour les héros, appliquez le jet d’armure de l’équipement et cochez les blessures sur la fiche.</p>
+</section>
+<section id="invasion"><h2>Lire un tirage</h2>
+<dl><dt>Apparition</dt><dd>Placez le nombre indiqué de figurines. Si le résultat est « Aucun monstre », passez à la zone suivante.</dd>
+<dt>Apparition + activation</dt><dd>Placez les renforts puis activez immédiatement ces nouvelles figurines.</dd>
+<dt>Activation supplémentaire</dt><dd>Activez tous les monstres du groupe indiqué déjà sur le plateau, sans ajouter de figurines. Dès le jaune, ce tirage peut concerner les monstres ordinaires (orcs, squelettes, momies et zombies), les lourds (Fimirs et guerriers du chaos) ou les gobelins.</dd>
+<dt>Abomination</dt><dd>Placez la créature tirée parmi les deux trolls, le dragon rouge, l’hydre et la gargouille. Il n’y a pas de nécromancien.</dd></dl>
+<p>Chaque pioche se remélange quand elle est vide. Vérifiez les figurines disponibles sur la table, car l’application ne décompte pas celles en jeu.</p>
+</section>
+<section id="xp"><h2>Expérience collective</h2><p>Ajoutez les gains de toute l’équipe au compteur commun. Tous les héros progressent ensemble. Le niveau du groupe détermine aussi les apparitions.</p>
+<table><thead><tr><th>Niveau</th><th>XP du groupe</th><th>Par héros</th></tr></thead><tbody id="levels"></tbody></table>
+<p>Les seuils correspondent à 7, 19 et 43 XP multipliés par le nombre de joueurs. Cochez les compétences choisies sur chaque fiche.</p></section>
+<section id="monstres"><h2>Bestiaire</h2>
+<table><thead><tr><th>Monstre</th><th>PV</th><th>Déf.</th><th>Stock</th></tr></thead><tbody id="list"></tbody></table>
+<p>Le chevalier squelette compte comme un guerrier du chaos. Le squelette à la faux fait partie des monstres ordinaires.</p></section>
+<footer>À convenir avant la partie · Fixez le gain d’XP par monstre et le moment de la régénération, après chaque héros ou à la fin de la phase des héros.</footer>
+</main></body></html>

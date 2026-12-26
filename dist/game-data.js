@@ -112,7 +112,8 @@ window.QUEST_DATA = {
       "name": "Dragon",
       "plural": "Dragons",
       "arts": [
-        "assets/dragon-1.webp"
+        "assets/dragon-1.webp",
+        "assets/dragon-2.webp"
       ],
       "pv": 3,
       "defense": 3,

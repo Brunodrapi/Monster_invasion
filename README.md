@@ -8,7 +8,7 @@ Depuis la racine du dépôt, exécuter `python3 -m http.server 8000 --directory 
 
 ## Bestiaire
 
-Ouvrir **Paramètres → Bestiaire** et sélectionner une illustration pour la voir en grand. Les 11 illustrations des 10 familles sont dans [dist/assets](dist/assets). Le fichier [game-data.js](dist/game-data.js) associe chaque variante à sa famille. Les chevaliers squelettes font partie des guerriers du chaos.
+Ouvrir **Paramètres → Bestiaire** et sélectionner une illustration pour la voir en grand. Les 12 illustrations des 10 familles sont dans [dist/assets](dist/assets). Le fichier [game-data.js](dist/game-data.js) associe chaque variante à sa famille. L’hydre occupe la deuxième place des dragons. Les chevaliers squelettes font partie des guerriers du chaos.
 
 ## Vérification
 
