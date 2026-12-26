@@ -28,3 +28,4 @@ for (const { variants, arts, stock } of families.filter(m => m.variants)) {
   assert.equal(variants.length, arts.length);
   assert.equal(variants.reduce((n, v) => n + v.stock, 0), stock);
 }
+assert.deepEqual(monsterOrder.filter(key => monsters[key].defense === 3).sort(), [...abominations].sort());
