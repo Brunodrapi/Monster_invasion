@@ -86,7 +86,7 @@ function randomArtIndex(key,count=1){
   const choices=m.arts.map((_,i)=>i).filter(i=>!m.variants||m.variants[i].stock>=count);
   return choices.length?choices[Math.floor(Math.random()*choices.length)]:0;
 }
-function xpText(m){return m.xp+" XP · "+m.actions+" action"+(m.actions>1?"s":"");}
+function xpText(m){return m.xp+" XP"+(m.treasure?" + "+m.treasure+" trésor":"")+" · "+m.actions+" action"+(m.actions>1?"s":"");}
 function withArt(result){
   if(result.key)result.artIndex??=randomArtIndex(result.key,result.count);
   if(result.group&&D.activationGroups[result.group]){

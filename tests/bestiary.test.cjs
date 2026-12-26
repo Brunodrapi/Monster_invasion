@@ -16,6 +16,7 @@ for (const image of images) {
 
 for (const key of abominations) {
   assert.equal(monsters[key].pv, 1, key);
+  assert.equal(monsters[key].treasure, 1, key);
   assert.equal(monsters[key].defense, 3, key);
 }
 assert.deepEqual(Object.fromEntries(monsterOrder.map(key => [key, monsters[key].xp])), {

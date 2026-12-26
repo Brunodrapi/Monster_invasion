@@ -101,6 +101,7 @@ window.QUEST_DATA = {
       "pv": 1,
       "defense": 3,
       "xp": 5,
+      "treasure": 1,
       "actions": 1,
       "stock": 2
     },
@@ -138,6 +139,7 @@ window.QUEST_DATA = {
       "pv": 1,
       "defense": 3,
       "xp": 5,
+      "treasure": 1,
       "actions": 1,
       "stock": 2,
       "variants": [
@@ -154,6 +156,7 @@ window.QUEST_DATA = {
       "pv": 1,
       "defense": 3,
       "xp": 5,
+      "treasure": 1,
       "actions": 1,
       "stock": 1
     }

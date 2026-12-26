@@ -16,7 +16,7 @@ data.levels.forEach(({name,threshold,color},i)=>{
   label.style.borderLeft = '5px solid '+color;
 });
 function addMonsterRow(name, monster, art, stock) {
-  const label = addRow('list', [name, monster.pv, monster.defense, monster.actions, monster.xp, stock]);
+  const label = addRow('list', [name, monster.pv, monster.defense, monster.actions, monster.xp + (monster.treasure ? '\u00a0◆' : ''), stock]);
   const image = new Image();
   image.src = art;
   image.alt = '';
