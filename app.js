@@ -54,11 +54,11 @@ function ensureAudio(){
   if(!state.sound)return;
   try { const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; audioContext ||= new AC(); if(audioContext.state==="suspended")audioContext.resume().catch(()=>{}); }catch{}
 }
-// Un fichier par niveau (bleu, jaune, orange, rouge) ; null garde le gong synthétique.
-const gongFiles=["gong-bleu","gong-bleu","gong-orange",null];
+// Un fichier par niveau (bleu, jaune, orange, rouge). Le gong synthétique sert de secours si le fichier manque.
+const gongFiles=["gong-bleu","gong-bleu","gong-orange","gong-rouge"];
 const gongData={},gongBuffers={};
 let gongSource;
-for(const name of new Set(gongFiles.filter(Boolean)))
+for(const name of new Set(gongFiles))
   gongData[name]=fetch("assets/sons/"+name+".mp3").then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer();}).catch(()=>null);
 function stopGong(){try{gongSource?.stop();}catch{}gongSource=null;}
 async function gong(level){
@@ -66,7 +66,6 @@ async function gong(level){
   ensureAudio(); if(!audioContext)return;
   stopGong();
   const name=gongFiles[level];
-  if(!name)return synthGong();
   // decodeAudioData vide les données : on garde le résultat décodé.
   gongBuffers[name]||=gongData[name].then(data=>data&&audioContext.decodeAudioData(data)).catch(()=>null);
   const buffer=await gongBuffers[name];
