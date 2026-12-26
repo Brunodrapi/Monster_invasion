@@ -54,9 +54,28 @@ function ensureAudio(){
   if(!state.sound)return;
   try { const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; audioContext ||= new AC(); if(audioContext.state==="suspended")audioContext.resume().catch(()=>{}); }catch{}
 }
-function gong(){
+// Un fichier par niveau (bleu, jaune, orange, rouge) ; null garde le gong synthétique.
+const gongFiles=["gong-bleu","gong-bleu","gong-orange",null];
+const gongData={},gongBuffers={};
+let gongSource;
+for(const name of new Set(gongFiles.filter(Boolean)))
+  gongData[name]=fetch("assets/sons/"+name+".mp3").then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer();}).catch(()=>null);
+function stopGong(){try{gongSource?.stop();}catch{}gongSource=null;}
+async function gong(level){
   if(!state.sound)return;
   ensureAudio(); if(!audioContext)return;
+  stopGong();
+  const name=gongFiles[level];
+  if(!name)return synthGong();
+  // decodeAudioData vide les données : on garde le résultat décodé.
+  gongBuffers[name]||=gongData[name].then(data=>data&&audioContext.decodeAudioData(data)).catch(()=>null);
+  const buffer=await gongBuffers[name];
+  if(!state.sound)return;
+  if(!buffer)return synthGong();
+  stopGong();
+  gongSource=audioContext.createBufferSource();gongSource.buffer=buffer;gongSource.connect(audioContext.destination);gongSource.start();
+}
+function synthGong(){
   const c=audioContext,t=c.currentTime+.015;
   // A single metallic, inharmonic strike with a long decaying resonance.
   const master=c.createGain(); master.gain.setValueAtTime(.38,t); master.connect(c.destination);
@@ -70,7 +89,7 @@ function gong(){
   setTimeout(()=>master.disconnect(),3400);
 }
 function announceLevel(level){
-  gong();
+  gong(level);
   const toast=$("level-toast"); toast.textContent="Niveau "+D.levels[level].name+" !";toast.hidden=false;
   document.body.classList.remove("level-changed"); void document.body.offsetWidth;document.body.classList.add("level-changed");
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;document.body.classList.remove("level-changed");},1900);
@@ -251,12 +270,12 @@ $("minus").addEventListener("click",()=>updateXP(-1));
 $("spawn").addEventListener("click",()=>{ensureAudio();spawn();});
 $("search").addEventListener("click",()=>{ensureAudio();search();});
 $("vault").addEventListener("click",()=>{ensureAudio();vault();});
-$("sound").addEventListener("click",()=>{state.sound=!state.sound;ensureAudio();save();renderSound();});
-$("sound-check").addEventListener("change",()=>{state.sound=$("sound-check").checked;ensureAudio();save();renderSound();});
+$("sound").addEventListener("click",()=>{state.sound=!state.sound;if(!state.sound)stopGong();ensureAudio();save();renderSound();});
+$("sound-check").addEventListener("change",()=>{state.sound=$("sound-check").checked;if(!state.sound)stopGong();ensureAudio();save();renderSound();});
 $("settings-open").addEventListener("click",()=>{ensureAudio();renderSettings();$("settings").showModal();});
 $("reset").addEventListener("click",()=>{
   if(!confirm("Commencer une nouvelle partie ? L’XP et le dernier tirage seront effacés."))return;
-  state.xp=0;state.result=null;state.spawnPile=[];state.lootPile=[];state.vaultPile=[];state.abominationPile=[];save();renderXP();renderResult();$("settings").close();
+  state.xp=0;state.result=null;state.spawnPile=[];state.lootPile=[];state.vaultPile=[];state.abominationPile=[];save();renderXP();renderResult();$("settings").close();announceLevel(0);
 });
 renderXP();renderSound();
 async function initializeDraws(){
