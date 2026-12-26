@@ -24,3 +24,4 @@ td:first-child,th:first-child{text-align:left;text-transform:capitalize}
 #list td:first-child{display:flex;align-items:center;gap:7px;text-transform:none}
 td img{width:clamp(36px,10vw,62px)}
 footer{padding:8px 4px 32px;color:#d4e4f2}
+.section-link{color:#754112;text-decoration:underline;padding:0}
