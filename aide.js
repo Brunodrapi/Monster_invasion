@@ -15,11 +15,18 @@ data.levels.forEach(({name,threshold,color},i)=>{
   const label = addRow('levels',[name,threshold*players,skills[i]]);
   label.style.borderLeft = '5px solid '+color;
 });
-for (const key of data.monsterOrder) {
-  const m = data.monsters[key];
-  const label = addRow('list',[key==='dragon'?'Dragon et hydre':m.name,m.pv,m.defense,m.stock]);
+function addMonsterRow(name, monster, art, stock) {
+  const label = addRow('list', [name, monster.pv, monster.defense, stock]);
   const image = new Image();
-  image.src=m.arts[0];
-  image.alt='';
+  image.src = art;
+  image.alt = '';
   label.prepend(image);
+}
+for (const key of data.monsterOrder) {
+  const monster = data.monsters[key];
+  const name = key === 'dragon' ? 'Dragon et hydre' : monster.name;
+  addMonsterRow(name, monster, monster.arts[0], monster.stock);
+  if (key === 'chevalier') {
+    addMonsterRow('Chevalier squelette', monster, monster.arts[1], 'Inclus');
+  }
 }
